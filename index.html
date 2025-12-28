@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amigo Secreto 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            margin-bottom: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #999;
+            transition: all 0.3s;
+        }
+
+        .step.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.2);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .info-box {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .participant-count {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .link-item {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .link-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .link-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .participant-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .link-display {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-family: monospace;
+            font-size: 0.85em;
+            color: #666;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.2s;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #20bd5a;
+            transform: translateY(-2px);
+        }
+
+        .btn-copy {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-copy:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-copy.copied {
+            background: #4caf50;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .success-message h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        /* Vista de participante */
+        .participant-view {
+            display: none;
+        }
+
+        .participant-view.active {
+            display: block;
+        }
+
+        .reveal-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .reveal-box {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reveal-box::before {
+            content: '🎁';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .mystery-text {
+            font-size: 3em;
+            margin: 30px 0;
+            color: #999;
+        }
+
+        .btn-reveal {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-reveal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .revealed-content {
+            display: none;
+        }
+
+        .revealed-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .revealed-name {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 30px 0;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #667eea;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .reminder-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .reminder-box h4 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .reminder-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .reminder-box li {
+            color: #856404;
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .reminder-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .logo {
+                font-size: 60px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn-small {
+                min-width: 100%;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Vista Principal (Organizador) -->
+    <div id="organizerView" class="container">
+        <div class="card">
+            <div class="header">
+                <div class="logo">🎁</div>
+                <h1>Amigo Secreto 2025</h1>
+                <p class="subtitle">Organiza tu intercambio de regalos</p>
+            </div>
+
+            <div class="step-indicator">
+                <div class="step active" id="step1">1</div>
+                <div class="step" id="step2">2</div>
+                <div class="step" id="step3">3</div>
+            </div>
+
+            <!-- Paso 1: Información -->
+            <div id="section1" class="section active">
+                <div class="info-box">
+                    <h3>👥 Participantes</h3>
+                    <div class="participant-count">18</div>
+                    <p style="text-align: center; color: #666;">personas listas para el sorteo</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>🔒 Restricciones configuradas</h3>
+                    <p style="color: #666; margin-bottom: 10px;">5 parejas protegidas</p>
+                    <ul style="color: #666; padding-left: 20px;">
+                        <li>Danna ↔ David</li>
+                        <li>Jeniffer ↔ Manuel</li>
+                        <li>Katherine ↔ Jean Carlos</li>
+                        <li>Mily ↔ Kevin</li>
+                        <li>Fabian ↔ Katty Mendoza</li>
+                    </ul>
+                </div>
+
+                <button class="btn-primary" onclick="irAPaso(2)">
+                    Continuar →
+                </button>
+            </div>
+
+            <!-- Paso 2: Realizar Sorteo -->
+            <div id="section2" class="section">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h2 style="color: #333; margin-bottom: 15px;">¿Todo listo?</h2>
+                    <p style="color: #666; font-size: 1.1em;">
+                        Al hacer clic se generarán 18 enlaces únicos,<br>
+                        uno para cada participante.
+                    </p>
+                </div>
+
+                <div class="info-box" style="text-align: center;">
+                    <div style="font-size: 4em; margin-bottom: 20px;">🎲</div>
+                    <h3>Sorteo aleatorio</h3>
+                    <p style="color: #666; margin-top: 10px;">
+                        Cada persona recibirá un enlace secreto que solo ella puede abrir
+                    </p>
+                </div>
+
+                <button class="btn-primary" onclick="realizarSorteo()">
+                    🎲 Realizar Sorteo Ahora
+                </button>
+
+                <button class="btn-primary" onclick="irAPaso(1)" style="background: #ccc; box-shadow: none;">
+                    ← Volver
+                </button>
+            </div>
+
+            <!-- Paso 3: Resultados -->
+            <div id="section3" class="section">
+                <div class="success-message">
+                    <h3>✅ ¡Sorteo realizado con éxito!</h3>
+                    <p>Ahora envía los enlaces a cada participante</p>
+                </div>
+
+                <div id="linksList"></div>
+
+                <button class="btn-primary" onclick="location.reload()" style="background: #4caf50;">
+                    🔄 Hacer Nuevo Sorteo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista de Participante -->
+    <div id="participantView" class="participant-view">
+        <div class="container">
+            <div class="card reveal-card">
+                <div class="logo">🎁</div>
+                <h1 id="participantName">¡Hola!</h1>
+                <p class="subtitle" id="participantSubtitle">Tu amigo secreto te espera...</p>
+
+                <div id="beforeReveal">
+                    <div class="reveal-box">
+                        <div class="mystery-text">❓</div>
+                        <p style="font-size: 1.2em; color: #666;">
+                            Haz clic para descubrir<br>
+                            <strong>a quién le darás regalo</strong>
+                        </p>
+                    </div>
+                    
+                    <button class="btn-reveal" onclick="revelarAsignacion()">
+                        👁️ Revelar mi Amigo Secreto
+                    </button>
+                </div>
+
+                <div id="afterReveal" class="revealed-content">
+                    <div class="reveal-box">
+                        <div style="font-size: 1.5em; color: #666; margin-bottom: 20px;">
+                            Le darás regalo a:
+                        </div>
+                        <div class="revealed-name" id="revealedName"></div>
+                        <div style="font-size: 4em; margin-top: 20px;">🎉</div>
+                    </div>
+
+                    <div class="reminder-box">
+                        <h4>🤫 Recuerda mantener el secreto</h4>
+                        <ul>
+                            <li>No le digas a nadie quién te tocó</li>
+                            <li>Presupuesto sugerido: [Por definir]</li>
+                            <li>Fecha de intercambio: [Por definir]</li>
+                            <li>¡Diviértete eligiendo el regalo perfecto!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const participantes = [
+            'Vero', 'Dolly', 'Fabiola', 'Johana', 'Danna', 'Jhon Ariel',
+            'Jeniffer', 'Manuel', 'Maria Solorzano', 'David', 'Marita Muñoz',
+            'Katherine', 'Jean Carlos', 'Jonathan', 'Mily', 'Kevin',
+            'Fabian', 'Katty Mendoza'
+        ];
+
+        const restricciones = [
+            ['Danna', 'David'],
+            ['Jeniffer', 'Manuel'],
+            ['Katherine', 'Jean Carlos'],
+            ['Mily', 'Kevin'],
+            ['Fabian', 'Katty Mendoza']
+        ];
+
+        let asignaciones = [];
+
+        function init() {
+            verificarEnlace();
+        }
+
+        function verificarEnlace() {
+            const params = new URLSearchParams(window.location.search);
+            const codigo = params.get('c');
+            
+            if (codigo) {
+                cargarAsignaciones();
+                mostrarVistaParticipante(codigo);
+            }
+        }
+
+        function irAPaso(paso) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            
+            document.getElementById('section' + paso).classList.add('active');
+            document.getElementById('step' + paso).classList.add('active');
+        }
+
+        function esRestriccion(dador, receptor) {
+            return restricciones.some(([p1, p2]) => 
+                (dador === p1 && receptor === p2) || (dador === p2 && receptor === p1)
+            );
+        }
+
+        function generarCodigo(nombre) {
+            return btoa(nombre + '-' + Date.now()).replace(/[=+/]/g, '').substring(0, 16);
+        }
+
+        function realizarSorteo() {
+            let resultado = [];
+            let maxIntentos = 1000;
+            let intentoActual = 0;
+
+            while (intentoActual < maxIntentos) {
+                intentoActual++;
+                resultado = [];
+                let receptoresDisponibles = [...participantes];
+                let valido = true;
+
+                for (let dador of participantes) {
+                    let opciones = receptoresDisponibles.filter(r => 
+                        r !== dador && !esRestriccion(dador, r)
+                    );
+
+                    if (opciones.length === 0) {
+                        valido = false;
+                        break;
+                    }
+
+                    const receptor = opciones[Math.floor(Math.random() * opciones.length)];
+                    resultado.push({ 
+                        dador, 
+                        receptor,
+                        codigo: generarCodigo(dador)
+                    });
+                    receptoresDisponibles = receptoresDisponibles.filter(r => r !== receptor);
+                }
+
+                if (valido) {
+                    asignaciones = resultado;
+                    guardarAsignaciones();
+                    mostrarResultados();
+                    irAPaso(3);
+                    return;
+                }
+            }
+
+            alert('No se pudo generar un sorteo válido. Intenta de nuevo.');
+        }
+
+        function guardarAsignaciones() {
+            localStorage.setItem('amigoSecreto2025', JSON.stringify(asignaciones));
+        }
+
+        function cargarAsignaciones() {
+            const data = localStorage.getItem('amigoSecreto2025');
+            if (data) {
+                asignaciones = JSON.parse(data);
+            }
+        }
+
+        function mostrarResultados() {
+            const list = document.getElementById('linksList');
+            
+            list.innerHTML = asignaciones.map((a, i) => {
+                const enlace = generarEnlace(a.codigo);
+                return `
+                <div class="link-item">
+                    <div class="link-header">
+                        <div class="participant-name">
+                            <span>🎁</span>
+                            <span>${a.dador}</span>
+                        </div>
+                    </div>
+                    <div class="link-display">${enlace}</div>
+                    <div class="btn-group">
+                        <button class="btn-small btn-whatsapp" onclick="enviarWhatsApp('${a.codigo}', '${a.dador}')">
+                            💬 Enviar WhatsApp
+                        </button>
+                        <button class="btn-small btn-copy" onclick="copiarEnlace('${enlace}', ${i})">
+                            📋 Copiar Enlace
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function generarEnlace(codigo) {
+            const baseUrl = window.location.href.split('?')[0];
+            return `${baseUrl}?c=${codigo}`;
+        }
+
+        function copiarEnlace(enlace, index) {
+            navigator.clipboard.writeText(enlace).then(() => {
+                const btns = document.querySelectorAll('.btn-copy');
+                const btn = btns[index];
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ ¡Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function enviarWhatsApp(codigo, nombre) {
+            const enlace = generarEnlace(codigo);
+            const mensaje = `🎁 *AMIGO SECRETO 2025* 🎅
+
+¡Hola *${nombre}*! 👋
+
+Ya está listo el sorteo del amigo secreto.
+
+🔗 *Abre tu enlace secreto:*
+${enlace}
+
+🤫 *¡No lo compartas con nadie!*
+Descubrirás a quién le darás regalo al abrirlo.
+
+🎯 Presupuesto: [Definir]
+📅 Fecha: [Definir]
+
+¡Que comience la diversión! 🎉`;
+
+            const url = `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+            window.open(url, '_blank');
+        }
+
+        function mostrarVistaParticipante(codigo) {
+            const asignacion = asignaciones.find(a => a.codigo === codigo);
+            
+            if (!asignacion) {
+                document.getElementById('participantView').innerHTML = `
+                    <div class="container">
+                        <div class="card reveal-card">
+                            <div style="font-size: 80px; margin-bottom: 20px;">⚠️</div>
+                            <h1>Enlace Inválido</h1>
+                            <p class="subtitle">Este enlace no es válido o ha expirado.</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                document.getElementById('participantName').textContent = `¡Hola ${asignacion.dador}!`;
+                window.currentAsignacion = asignacion;
+            }
+            
+            document.getElementById('organizerView').style.display = 'none';
+            document.getElementById('participantView').classList.add('active');
+        }
+
+        function revelarAsignacion() {
+            if (window.currentAsignacion) {
+                document.getElementById('revealedName').textContent = window.currentAsignacion.receptor;
+                document.getElementById('beforeReveal').style.display = 'none';
+                document.getElementById('afterReveal').classList.add('active');
+                document.getElementById('participantSubtitle').textContent = '¡Tu amigo secreto ha sido revelado!';
+                
+                // Efecto de confetti
+                crearConfetti();
+            }
+        }
+
+        function crearConfetti() {
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
